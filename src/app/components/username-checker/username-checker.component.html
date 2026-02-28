@@ -1,0 +1,23 @@
+<div class="checker-container">
+  <h2 class="checker-heading">User Availability Checker</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="checker-form">
+    <label for="username" class="username-label">Enter Username:</label>
+    <input
+      id="username"
+      type="text"
+      formControlName="username"
+      placeholder="Type your username"
+      class="username-input"
+    />
+
+    <div class="status-message" *ngIf="status === 'checking'">Checking...</div>
+    <div class="status-message available" *ngIf="status === 'available'">Available ✅</div>
+    <div class="status-message taken" *ngIf="status === 'taken'">Taken ❌</div>
+    <div class="status-message error" *ngIf="status === 'error'">Server error ⚠️</div>
+
+    <button type="submit" [disabled]="form.invalid" class="submit-btn">
+      Save
+    </button>
+  </form>
+</div>
